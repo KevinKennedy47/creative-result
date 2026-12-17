@@ -680,8 +680,7 @@ dialog p{margin:0;color:var(--muted);font-size:14px}
 
     const nums = state.numbers.filter(i => i.label.trim() !== "" || String(i.value).trim() !== "");
     if (nums.length) {
-      drawHeading("数字", cursor);
-      cursor = drawNumbers(nums, cursor + 58) + 86;
+      cursor = drawNumbers(nums, cursor) + 86;
     }
 
     const achs = state.achievements.filter(a => a.text.trim() !== "");
