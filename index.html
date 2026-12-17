@@ -172,6 +172,8 @@ input[aria-invalid="true"]{border-color:#B45454}
   transition:background-color .14s ease,box-shadow .14s ease;
 }
 .btn-primary:hover{background:#0C6761;box-shadow:0 4px 14px rgba(20,184,166,.22)}
+.btn-share{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.35}
+.btn-share .btn-sub{font-size:12px;font-weight:500}
 .btn-ghost{
   background:transparent;border:1px solid var(--border);border-radius:6px;
   color:var(--text);padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;
@@ -271,7 +273,7 @@ dialog p{margin:0;color:var(--muted);font-size:14px}
       <canvas id="canvas" width="1080" height="1350" role="img" aria-label="生成される画像のプレビュー"></canvas>
     </div>
     <div class="actions">
-      <button type="button" id="share" class="btn-primary">X でシェア</button>
+      <button type="button" id="share" class="btn-primary btn-share"><span class="btn-label">X でシェア</span><span class="btn-sub">(ペーストで画像貼り付け)</span></button>
       <button type="button" id="download" class="btn-ghost">PNG をダウンロード</button>
     </div>
     <p class="note">1080 × 1350 px（4:5）・X（Twitter）投稿向け</p>
