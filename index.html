@@ -688,6 +688,7 @@ dialog p{margin:0;color:var(--muted);font-size:14px}
       drawHeading("実績", cursor);
       drawAchievements(achs, cursor + 58);
     }
+    saveState();
   }
 
   /* ── テーマ切り替え ── */
@@ -761,11 +762,47 @@ dialog p{margin:0;color:var(--muted);font-size:14px}
 
     const copied = await clipPromise;
     showToast(copied
-      ? "投稿画面を新しいタブで開きました。文言は入力済みです。画像はクリップボードにあるので、Ctrl+V で貼り付けしてください。"
+      ? "投稿画面を新しいタブで開きました。文言は入力済みです。画像はペーストで貼り付けられます。"
       : "投稿画面を新しいタブで開きました。画像をコピーできない場合は、ダウンロードした PNG を添付してください。");
   });
 
+  /* ── 入力内容の永続化 ── */
+  const DATA_KEY = "cr-data";
+  function saveState() {
+    try {
+      localStorage.setItem(DATA_KEY, JSON.stringify({
+        mode: state.mode,
+        year: state.year,
+        author: state.author,
+        numbers: state.numbers.map(i => ({ label: i.label, value: i.value, note: i.note })),
+        achievements: state.achievements.map(i => ({ text: i.text, count: i.count }))
+      }));
+    } catch (e) {}
+  }
+  function loadState() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(DATA_KEY)); } catch (e) {}
+    if (!d || typeof d !== "object") return;
+    const str = v => (typeof v === "string" ? v : "");
+    if (["novel", "illustration", "custom"].includes(d.mode)) state.mode = d.mode;
+    if (typeof d.year === "string" && (d.year === "" || /^\d{4}$/.test(d.year))) state.year = d.year;
+    if (typeof d.author === "string") state.author = d.author;
+    if (Array.isArray(d.numbers)) {
+      state.numbers = d.numbers
+        .filter(n => n && typeof n === "object")
+        .map(n => ({ id: ++uid, label: str(n.label), value: str(n.value), note: str(n.note) }));
+    }
+    if (Array.isArray(d.achievements)) {
+      state.achievements = d.achievements
+        .filter(a => a && typeof a === "object")
+        .map(a => ({ id: ++uid, text: str(a.text), count: str(a.count) }));
+    }
+  }
+
   /* ── 初期化 ── */
+  loadState();
+  yearInput.value = state.year;
+  authorInput.value = state.author;
   renderNumbers();
   renderAchievements();
   syncRadios();
